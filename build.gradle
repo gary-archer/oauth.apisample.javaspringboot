@@ -80,11 +80,6 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs << '-Xlint:deprecation'
 }
 
-// Make ./gradlew dependencyUpdates show only stable released versions
-tasks.named("dependencyUpdates").configure {
-    rejectPreReleases = true
-}
-
 // Make tests run only the integration tests
 test {
     useJUnitPlatform()
@@ -111,4 +106,9 @@ tasks.register('loadtest', Test) {
 // Run ./gradlew checkstyleMain to run code maintainability checks
 checkstyle {
     toolVersion = '14.5.0'
+}
+
+// Make ./gradlew dependencyUpdates show only stable released versions
+tasks.named("dependencyUpdates").configure {
+    rejectPreReleases = true
 }
