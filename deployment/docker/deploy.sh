@@ -20,6 +20,6 @@ fi
 #
 echo 'Waiting for API to become available ...'
 BASE_URL='https://api.authsamples-dev.com:446'
-while [ "$(curl -k -s -o /dev/null -w ''%{http_code}'' "$BASE_URL/investments/companies")" != '401' ]; do
+while [ "$(curl -k -s -o /dev/null -w ''%{http_code}'' "$BASE_URL/companies")" != '401' ]; do
   sleep 2
 done

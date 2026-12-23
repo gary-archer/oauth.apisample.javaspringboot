@@ -5,7 +5,7 @@ package com.authsamples.api.host;
  */
 public final class ResourcePaths {
 
-    public static final String ALL = "/investments/**";
+    public static final String ALL = "/**";
 
     private ResourcePaths() {
     }

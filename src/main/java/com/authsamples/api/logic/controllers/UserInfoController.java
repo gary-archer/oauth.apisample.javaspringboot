@@ -13,7 +13,7 @@ import com.authsamples.api.utilities.ClaimsPrincipalHolder;
  */
 @RestController
 @Scope(value = CustomRequestScope.NAME)
-@RequestMapping(value = "investments/userinfo")
+@RequestMapping(value = "userinfo")
 public class UserInfoController {
 
     private final ClaimsPrincipalHolder claimsHolder;

@@ -20,7 +20,7 @@ import com.google.common.primitives.Ints;
  */
 @RestController()
 @Scope(value = CustomRequestScope.NAME)
-@RequestMapping(value = "investments/companies")
+@RequestMapping(value = "companies")
 public class CompanyController {
 
     private final CompanyService service;
