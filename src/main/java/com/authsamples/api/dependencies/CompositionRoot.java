@@ -91,8 +91,7 @@ public final class CompositionRoot {
      */
     private void registerClaimsDependencies() {
 
-        var timeToLive = this.configuration.getOauth().getClaimsCacheTimeToLiveMinutes();
-        var cache = new ClaimsCache(timeToLive, this.loggerFactory);
+        var cache = new ClaimsCache(this.loggerFactory);
         this.container.registerSingleton("ClaimsCache", cache);
     }
 

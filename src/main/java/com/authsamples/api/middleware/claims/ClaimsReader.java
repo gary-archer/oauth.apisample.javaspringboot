@@ -43,6 +43,19 @@ public final class ClaimsReader {
     }
 
     /*
+     * All API requests after a user authenticates use written to API logs with the same session ID
+     */
+    public static String getSessionId(JwtClaims data) {
+
+        var result = ClaimsReader.getStringClaim(data, "delegationId", false);
+        if (!result.isEmpty()) {
+            return result;
+        }
+
+        return ClaimsReader.getStringClaim(data, "sid", false);
+    }
+
+    /*
      * Get an integer claim from the claims payload
      */
     public static int getExpiryClaim(JwtClaims data) {

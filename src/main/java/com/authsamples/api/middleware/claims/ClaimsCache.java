@@ -17,9 +17,9 @@ public class ClaimsCache {
     private final int timeToLiveMinutes;
     private final Logger debugLogger;
 
-    public ClaimsCache(int timeToLiveMinutes, LoggerFactory loggerFactory) {
+    public ClaimsCache(LoggerFactory loggerFactory) {
 
-        this.timeToLiveMinutes = timeToLiveMinutes;
+        this.timeToLiveMinutes = 15;
         this.debugLogger = loggerFactory.getDebugLogger(ClaimsCache.class);
 
         // Output expiry debug messages here if required
