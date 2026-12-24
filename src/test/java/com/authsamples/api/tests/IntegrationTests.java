@@ -28,7 +28,7 @@ public class IntegrationTests {
 
     private static MockAuthorizationServer authorizationServer;
     private static ApiClient apiClient;
-    private static String delegationId;
+    private static String sessionId;
 
     /*
      * Setup that runs at the start of the test run
@@ -50,7 +50,7 @@ public class IntegrationTests {
         apiClient = new ApiClient(apiBaseUrl);
 
         // Create a mock delegation ID for testing
-        delegationId = UUID.randomUUID().toString();
+        sessionId = UUID.randomUUID().toString();
     }
 
     /*
@@ -90,9 +90,8 @@ public class IntegrationTests {
     public void CallApi_Returns401_ForExpiredJwt() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setDelegationId(delegationId);
         jwtOptions.setExpiryMinutes(-30);
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
@@ -117,9 +116,8 @@ public class IntegrationTests {
     public void CallApi_Returns401_ForInvalidIssuer() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setDelegationId(delegationId);
         jwtOptions.setIssuer("https://otherissuer.com");
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
@@ -144,9 +142,8 @@ public class IntegrationTests {
     public void CallApi_Returns401_ForInvalidAudience() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setDelegationId(delegationId);
         jwtOptions.setAudience("api.other.com");
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
@@ -171,9 +168,8 @@ public class IntegrationTests {
     public void CallApi_Returns401_ForInvalidSignature() throws Throwable {
 
         // Get an access token for the end user of this test, issued with a malicious key
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setDelegationId(delegationId);
         var maliciousJwk = EcJwkGenerator.generateJwk(EllipticCurves.P256);
         var accessToken = authorizationServer.issueAccessToken(jwtOptions, maliciousJwk);
 
@@ -198,9 +194,8 @@ public class IntegrationTests {
     public void CallApi_Returns403_ForInvalidScope() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setDelegationId(delegationId);
         jwtOptions.setScope("openid profile");
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
@@ -225,9 +220,8 @@ public class IntegrationTests {
     public void CallApi_ReturnsSupportable500Error_ForErrorRehearsalRequest() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setDelegationId(delegationId);
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API and ensure a 500 response
@@ -252,9 +246,8 @@ public class IntegrationTests {
     public void GetUserInfo_ReturnsSingleRegion_ForStandardUser() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setDelegationId(delegationId);
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API and ensure a 200 response
@@ -278,9 +271,8 @@ public class IntegrationTests {
     public void GetUserClaims_ReturnsAllRegions_ForAdminUser() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useAdminUser();
-        jwtOptions.setDelegationId(delegationId);
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API and ensure a 200 response
@@ -304,9 +296,8 @@ public class IntegrationTests {
     public void GetCompanies_ReturnsTwoItems_ForStandardUser() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setDelegationId(delegationId);
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API and ensure a 200 response
@@ -329,9 +320,8 @@ public class IntegrationTests {
     public void GetCompanies_ReturnsAllItems_ForAdminUser() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useAdminUser();
-        jwtOptions.setDelegationId(delegationId);
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API and ensure a 200 response
@@ -354,9 +344,8 @@ public class IntegrationTests {
     public void GetTransactions_ReturnsAllowedItems_ForCompaniesMatchingTheRegionClaim() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setDelegationId(delegationId);
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API and ensure a 200 response
@@ -380,9 +369,8 @@ public class IntegrationTests {
     public void GetTransactions_ReturnsNotFoundForUser_ForCompaniesNotMatchingTheRegionClaim() throws Throwable {
 
         // Get an access token for the end user of this test
-        var jwtOptions = new MockTokenOptions();
+        var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setDelegationId(delegationId);
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API and ensure a 404 response

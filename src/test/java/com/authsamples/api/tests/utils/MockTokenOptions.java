@@ -7,32 +7,44 @@ public class MockTokenOptions {
 
     @Getter
     @Setter
-    private String issuer = "https://login.authsamples-dev.com";
+    private String issuer;
 
     @Getter
     @Setter
-    private String audience = "api.authsamples.com";
+    private String audience;
 
     @Getter
     @Setter
-    private String scope = "openid profile investments";
+    private String scope;
 
     @Getter
     @Setter
-    public String delegationId = "";
+    public String sessionId;
 
     @Getter
     @Setter
-    private int expiryMinutes = 15;
+    private int expiryMinutes;
 
     @Getter
-    private String subject = "";
+    private String subject;
 
     @Getter
-    private String managerId = "";
+    private String managerId;
 
     @Getter
-    private String role = "";
+    private String role;
+
+    public MockTokenOptions(String sessionId) {
+
+        this.issuer = "https://login.authsamples-dev.com";
+        this.audience = "api.authsamples.com";
+        this.scope = "openid profile investments";
+        this.sessionId = sessionId;
+        this.expiryMinutes = 15;
+        this.subject = "";
+        this.managerId = "";
+        this.role = "";
+    }
 
     /*
      * Test with the user identities for the standard user

@@ -87,7 +87,7 @@ public class AccessTokenValidator {
 
         var data = new IdentityLogData();
         data.setUserId(ClaimsReader.getStringClaim(claims, "sub", false));
-        data.setDelegationId(ClaimsReader.getSessionId(claims));
+        data.setSessionId(ClaimsReader.getSessionId(claims));
         data.setClientId(ClaimsReader.getStringClaim(claims, "client_id", false));
         data.setScope(ClaimsReader.getStringClaim(claims, "scope", false));
 

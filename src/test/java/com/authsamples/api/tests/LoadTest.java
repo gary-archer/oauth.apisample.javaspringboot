@@ -31,7 +31,7 @@ public class LoadTest {
 
     private static MockAuthorizationServer authorizationServer;
     private static ApiClient apiClient;
-    private static String delegationId;
+    private static String sessionId;
     private static int numApiRequests;
     private static int totalCount;
     private static int errorCount;
@@ -61,7 +61,7 @@ public class LoadTest {
         apiClient = new ApiClient(apiBaseUrl);
 
         // Create a mock delegation ID for testing
-        delegationId = UUID.randomUUID().toString();
+        sessionId = UUID.randomUUID().toString();
 
         // Initialise counts
         numApiRequests = 100;
@@ -90,7 +90,7 @@ public class LoadTest {
         var startTime = Instant.now();
         var startMessage = String.format(
                 "%nLoad test session %s starting at %s%n",
-                delegationId,
+                sessionId,
                 startTime.toString());
         System.out.println(COLOR_BLUE + startMessage);
 
@@ -116,7 +116,7 @@ public class LoadTest {
         var millisecondsTaken = Duration.between(startTime, Instant.now()).toMillis();
         var endMessage = String.format(
                 "%nLoad test session %s completed in %s milliseconds: %d errors from %d requests%n",
-                delegationId,
+                sessionId,
                 millisecondsTaken,
                 errorCount,
                 totalCount);
@@ -131,9 +131,8 @@ public class LoadTest {
         var list = new ArrayList<String>();
         for (int index = 0; index < 5; index++) {
 
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(sessionId);
             jwtOptions.useStandardUser();
-            jwtOptions.setDelegationId(delegationId);
             var accessToken = authorizationServer.issueAccessToken(jwtOptions);
             list.add(accessToken);
         }

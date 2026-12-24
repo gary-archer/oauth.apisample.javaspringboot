@@ -14,10 +14,10 @@ public class IdentityLogData {
     @Setter
     private String userId;
 
-    // The delegation ID
+    // The session ID
     @Getter
     @Setter
-    private String delegationId;
+    private String sessionId;
 
     // The client ID or name
     @Getter

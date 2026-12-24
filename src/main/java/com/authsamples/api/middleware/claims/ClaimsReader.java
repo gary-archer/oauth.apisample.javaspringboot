@@ -47,12 +47,16 @@ public final class ClaimsReader {
      */
     public static String getSessionId(JwtClaims data) {
 
-        var result = ClaimsReader.getStringClaim(data, "delegationId", false);
-        if (!result.isEmpty()) {
-            return result;
+        var claimNames = new String[]{"delegation_id", "delegationId", "sid"};
+        for (String claimName : claimNames) {
+
+            var result = ClaimsReader.getStringClaim(data, claimName, false);
+            if (!result.isEmpty()) {
+                return result;
+            }
         }
 
-        return ClaimsReader.getStringClaim(data, "sid", false);
+        return "";
     }
 
     /*
