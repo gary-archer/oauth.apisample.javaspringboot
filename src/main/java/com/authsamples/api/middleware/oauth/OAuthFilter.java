@@ -5,10 +5,11 @@ import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 import com.authsamples.api.dependencies.CustomRequestScope;
-import com.authsamples.api.middleware.claims.ClaimsCache;
+import com.authsamples.api.middleware.claims.AuthorizationCache;
 import com.authsamples.api.middleware.claims.ClaimsPrincipal;
 import com.authsamples.api.middleware.claims.ClaimsReader;
-import com.authsamples.api.middleware.claims.ExtraClaimsProvider;
+import com.authsamples.api.middleware.claims.ExtraAuthorizationData;
+import com.authsamples.api.middleware.claims.ExtraAuthorizationDataProvider;
 import com.authsamples.api.middleware.errors.ErrorFactory;
 
 /*
@@ -18,18 +19,18 @@ import com.authsamples.api.middleware.errors.ErrorFactory;
 @Scope(value = CustomRequestScope.NAME)
 public final class OAuthFilter {
 
-    private final ClaimsCache cache;
+    private final AuthorizationCache cache;
     private final AccessTokenValidator tokenValidator;
-    private final ExtraClaimsProvider extraClaimsProvider;
+    private final ExtraAuthorizationDataProvider authorizationDataProvider;
 
     public OAuthFilter(
-            ClaimsCache cache,
+            AuthorizationCache cache,
             AccessTokenValidator tokenValidator,
-            ExtraClaimsProvider extraClaimsProvider) {
+            ExtraAuthorizationDataProvider authorizationDataProvider) {
 
         this.cache = cache;
         this.tokenValidator = tokenValidator;
-        this.extraClaimsProvider = extraClaimsProvider;
+        this.authorizationDataProvider = authorizationDataProvider;
     }
 
     /*
@@ -46,20 +47,18 @@ public final class OAuthFilter {
         // Validate the JWT access token on every API request, in a zero trust manner
         var jwtClaims = this.tokenValidator.execute(accessToken);
 
-        // If cached extra values already exist for this token then return them immediately
+        // Look up cached authorization values
         String accessTokenHash = DigestUtils.sha256Hex(accessToken);
-        var extraClaims = this.cache.getItem(accessTokenHash);
-        if (extraClaims != null) {
-            return new ClaimsPrincipal(jwtClaims, extraClaims);
+        var extraData = this.cache.getUserAttributes(accessTokenHash);
+        if (extraData != null) {
+            return new ClaimsPrincipal(jwtClaims, extraData);
         }
 
-        // Look up extra authorization values not in the JWT
-        extraClaims = this.extraClaimsProvider.lookupExtraClaims(jwtClaims);
+        // On the first request with a particular access token, look up extra authorization values
+        extraData = this.authorizationDataProvider.get(jwtClaims);
+        this.cache.setUserAttributes(accessTokenHash, extraData, ClaimsReader.getExpiryClaim(jwtClaims));
 
-        // Cache the extra values for subsequent requests with the same access token
-        this.cache.setItem(accessTokenHash, extraClaims, ClaimsReader.getExpiryClaim(jwtClaims));
-
-        // Return the final claims used by the API's authorization logic
-        return new ClaimsPrincipal(jwtClaims, extraClaims);
+        // Return a useful claims principal for the API's authorization logic
+        return new ClaimsPrincipal(jwtClaims, extraData);
     }
 }

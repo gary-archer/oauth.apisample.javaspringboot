@@ -4,7 +4,7 @@ import org.jose4j.jwk.HttpsJwks;
 import org.jose4j.keys.resolvers.HttpsJwksVerificationKeyResolver;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import com.authsamples.api.configuration.Configuration;
-import com.authsamples.api.middleware.claims.ClaimsCache;
+import com.authsamples.api.middleware.claims.AuthorizationCache;
 import com.authsamples.api.middleware.logging.LoggerFactory;
 
 /*
@@ -50,7 +50,6 @@ public final class CompositionRoot {
 
         // Register runtime dependencies for OAuth and claims handling
         this.registerOAuthDependencies();
-        this.registerClaimsDependencies();
 
         // Register objects needed by application logic
         this.registerApplicationDependencies();
@@ -80,19 +79,14 @@ public final class CompositionRoot {
             var jwksKeyResolver = new HttpsJwksVerificationKeyResolver(httpsJkws);
             this.container.registerSingleton("JwksResolver", jwksKeyResolver);
 
+            // Register a singleton cache for extra authorization values
+            var cache = new AuthorizationCache(this.loggerFactory);
+            this.container.registerSingleton("AuthorizationCache", cache);
+
         } catch (Throwable ex) {
 
             throw new RuntimeException("Problem encountered registering OAuth dependencies", ex);
         }
-    }
-
-    /*
-     * Register claims related dependencies
-     */
-    private void registerClaimsDependencies() {
-
-        var cache = new ClaimsCache(this.loggerFactory);
-        this.container.registerSingleton("ClaimsCache", cache);
     }
 
     /*

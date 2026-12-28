@@ -5,7 +5,7 @@ import lombok.Getter;
 /*
  * Represents extra authorization values not received in access tokens
  */
-public final class ExtraClaims {
+public final class ExtraAuthorizationData {
 
     @Getter
     private final String title;
@@ -16,7 +16,7 @@ public final class ExtraClaims {
     /*
      * A default constructor for Jackson deserialization
      */
-    public ExtraClaims() {
+    public ExtraAuthorizationData() {
         title = "";
         regions = new String[0];
     }
@@ -24,7 +24,7 @@ public final class ExtraClaims {
     /*
      * Construct with values from the API's own data
      */
-    public ExtraClaims(String title, String[] regions) {
+    public ExtraAuthorizationData(String title, String[] regions) {
         this.title = title;
         this.regions = regions;
     }

@@ -11,19 +11,19 @@ import com.authsamples.api.middleware.logging.LoggerFactory;
 /*
  * A singleton memory cache for extra authorization values
  */
-public class ClaimsCache {
+public class AuthorizationCache {
 
-    private final Cache<String, ExtraClaims> cache;
+    private final Cache<String, ExtraAuthorizationData> cache;
     private final int timeToLiveMinutes;
     private final Logger debugLogger;
 
-    public ClaimsCache(LoggerFactory loggerFactory) {
+    public AuthorizationCache(LoggerFactory loggerFactory) {
 
         this.timeToLiveMinutes = 15;
-        this.debugLogger = loggerFactory.getDebugLogger(ClaimsCache.class);
+        this.debugLogger = loggerFactory.getDebugLogger(AuthorizationCache.class);
 
         // Output expiry debug messages here if required
-        CacheEntryExpiredListener<String, ExtraClaims> listener = (cache, cacheEntry) -> {
+        CacheEntryExpiredListener<String, ExtraAuthorizationData> listener = (cache, cacheEntry) -> {
             var message = String.format(
                     "Expired item has been removed from the cache (hash: %s)",
                     cacheEntry.getKey());
@@ -34,9 +34,9 @@ public class ClaimsCache {
         };
 
         // Create the cache with a default entry expiry time
-        this.cache = new Cache2kBuilder<String, ExtraClaims>() {
+        this.cache = new Cache2kBuilder<String, ExtraAuthorizationData>() {
         }
-                .name("extraClaims")
+                .name("extraAuthorizationData")
                 .expireAfterWrite(timeToLiveMinutes, TimeUnit.MINUTES)
                 .addListener(listener)
                 .build();
@@ -45,7 +45,7 @@ public class ClaimsCache {
     /*
      * Add an item to the cache and do not exceed the token's expiry or the configured time to live
      */
-    public void setItem(String accessTokenHash, ExtraClaims claims, int expiry) {
+    public void setUserAttributes(String accessTokenHash, ExtraAuthorizationData data, int expiry) {
 
         var epochSeconds = Instant.now().getEpochSecond();
         var secondsToCache = expiry - epochSeconds;
@@ -66,17 +66,17 @@ public class ClaimsCache {
             }
 
             var futureExpiryMilliseconds = (epochSeconds + secondsToCache) * 1000;
-            cache.invoke(accessTokenHash, e -> e.setValue(claims).setExpiryTime(futureExpiryMilliseconds));
+            cache.invoke(accessTokenHash, e -> e.setValue(data).setExpiryTime(futureExpiryMilliseconds));
         }
     }
 
     /*
      * Get an item from the cache for this token's hash, or return null if not found
      */
-    public ExtraClaims getItem(String accessTokenHash) {
+    public ExtraAuthorizationData getUserAttributes(String accessTokenHash) {
 
-        var claims = cache.get(accessTokenHash);
-        if (claims == null) {
+        var data = cache.get(accessTokenHash);
+        if (data == null) {
 
             if (this.debugLogger != null) {
                 return null;
@@ -88,6 +88,6 @@ public class ClaimsCache {
                     String.format("Found existing item in cache (hash: %s)", accessTokenHash));
         }
 
-        return claims;
+        return data;
     }
 }

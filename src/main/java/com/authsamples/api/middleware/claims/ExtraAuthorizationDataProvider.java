@@ -11,18 +11,18 @@ import com.authsamples.api.logic.repositories.UserRepository;
  */
 @Component
 @Scope(value = ConfigurableBeanFactory.SCOPE_PROTOTYPE)
-public final class ExtraClaimsProvider {
+public final class ExtraAuthorizationDataProvider {
 
     private final UserRepository userRepository;
 
-    public ExtraClaimsProvider(UserRepository userRepository) {
+    public ExtraAuthorizationDataProvider(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
     /*
      * Get extra values from the API's own data
      */
-    public ExtraClaims lookupExtraClaims(JwtClaims jwtClaims) {
+    public ExtraAuthorizationData get(JwtClaims jwtClaims) {
 
         var managerId = ClaimsReader.getStringClaim(jwtClaims, CustomClaimNames.ManagerId);
         return this.userRepository.getUserInfoForManagerId(managerId);

@@ -43,7 +43,7 @@
         "level": "info",
         "namespace": "com.authsamples.api",
         "overrideLevels": {
-          "ClaimsCache": "info"
+          "AuthorizationCache": "info"
         }
       }
     ]

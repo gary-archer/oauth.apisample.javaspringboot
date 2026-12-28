@@ -32,11 +32,11 @@ public class UserInfoController {
     @GetMapping(value = "")
     public ClientUserInfo getUserInfo() {
 
-        var extraClaims = this.claimsHolder.getClaims().getExtra();
+        var extraData = this.claimsHolder.getClaims().getExtraData();
 
         var userInfo = new ClientUserInfo();
-        userInfo.setTitle(extraClaims.getTitle());
-        userInfo.setRegions(extraClaims.getRegions());
+        userInfo.setTitle(extraData.getTitle());
+        userInfo.setRegions(extraData.getRegions());
         return userInfo;
     }
 }

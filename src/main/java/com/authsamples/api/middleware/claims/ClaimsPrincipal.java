@@ -18,14 +18,14 @@ public class ClaimsPrincipal {
      * Additional authorization values that the API's business logic also treats like claims
      */
     @Getter
-    private final ExtraClaims extra;
+    private final ExtraAuthorizationData extraData;
 
     /*
      * The OAuth filter constructs the claims principal
      */
-    public ClaimsPrincipal(JwtClaims jwtClaims, ExtraClaims extraClaims) {
+    public ClaimsPrincipal(JwtClaims jwtClaims, ExtraAuthorizationData extraData) {
         this.jwt = jwtClaims;
-        this.extra = extraClaims;
+        this.extraData = extraData;
     }
 
     /*

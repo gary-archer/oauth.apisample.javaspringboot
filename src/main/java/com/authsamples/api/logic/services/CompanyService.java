@@ -62,7 +62,7 @@ public class CompanyService {
     }
 
     /*
-     * A simple example of applying domain specific claims to items
+     * The example authorization uses both token attributes and additional authorization data
      */
     private boolean isUserAuthorizedForCompany(Company company) {
 
@@ -80,7 +80,7 @@ public class CompanyService {
         }
 
         // Apply a business rule that links the user's regions to the region of a company resource
-        return Arrays.stream(claims.getExtra().getRegions()).anyMatch(ur -> ur.equals(company.getRegion()));
+        return Arrays.stream(claims.getExtraData().getRegions()).anyMatch(ur -> ur.equals(company.getRegion()));
     }
 
     /*
