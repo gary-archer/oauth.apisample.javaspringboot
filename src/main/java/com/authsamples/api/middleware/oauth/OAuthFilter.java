@@ -8,7 +8,6 @@ import com.authsamples.api.dependencies.CustomRequestScope;
 import com.authsamples.api.middleware.claims.AuthorizationCache;
 import com.authsamples.api.middleware.claims.ClaimsPrincipal;
 import com.authsamples.api.middleware.claims.ClaimsReader;
-import com.authsamples.api.middleware.claims.ExtraAuthorizationData;
 import com.authsamples.api.middleware.claims.ExtraAuthorizationDataProvider;
 import com.authsamples.api.middleware.errors.ErrorFactory;
 
