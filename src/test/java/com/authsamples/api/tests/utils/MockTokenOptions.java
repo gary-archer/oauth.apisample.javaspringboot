@@ -37,7 +37,7 @@ public class MockTokenOptions {
     public MockTokenOptions(String sessionId) {
 
         this.issuer = "https://login.authsamples-dev.com";
-        this.audience = "api.authsamples.com";
+        this.audience = "https://api.authsamples.com";
         this.scope = "openid profile investments";
         this.sessionId = sessionId;
         this.expiryMinutes = 15;

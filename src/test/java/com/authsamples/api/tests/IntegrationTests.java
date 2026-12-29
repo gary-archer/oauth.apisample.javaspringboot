@@ -46,7 +46,7 @@ public class IntegrationTests {
         authorizationServer.start();
 
         // Create the API client
-        String apiBaseUrl = "https://api.authsamples-dev.com:446";
+        String apiBaseUrl = "https://api.authsamples-dev.com:444/investments";
         apiClient = new ApiClient(apiBaseUrl);
 
         // Create a mock delegation ID for testing
@@ -144,7 +144,7 @@ public class IntegrationTests {
         // Get an access token for the end user of this test
         var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        jwtOptions.setAudience("api.other.com");
+        jwtOptions.setAudience("https://api.other.com");
         var accessToken = authorizationServer.issueAccessToken(jwtOptions);
 
         // Call the API and ensure a 401 response

@@ -57,7 +57,7 @@ public class LoadTest {
         authorizationServer.start();
 
         // Create the API client
-        String apiBaseUrl = "https://api.authsamples-dev.com:446";
+        String apiBaseUrl = "https://api.authsamples-dev.com:444/investments";
         apiClient = new ApiClient(apiBaseUrl);
 
         // Create a mock delegation ID for testing

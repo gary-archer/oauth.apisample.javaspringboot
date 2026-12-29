@@ -14,14 +14,6 @@ public class ApiConfiguration {
 
     @Getter
     @Setter
-    private String sslCertificateFileName;
-
-    @Getter
-    @Setter
-    private String sslCertificatePassword;
-
-    @Getter
-    @Setter
     private boolean useProxy;
 
     @Getter

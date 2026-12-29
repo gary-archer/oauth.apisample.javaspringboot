@@ -20,9 +20,20 @@ if [ $? -ne 0 ]; then
 fi
 
 #
+# First run the API gateway
+#
+./gateway/start.sh
+if [ $? -ne 0 ]; then
+  exit 1
+fi
+
+#
 # Run the previously built API
 #
 ./run_api.sh
+if [ $? -ne 0 ]; then
+  exit 1
+fi
 
 #
 # Indicate success

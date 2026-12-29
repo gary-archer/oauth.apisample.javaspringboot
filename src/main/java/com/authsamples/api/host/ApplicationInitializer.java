@@ -5,7 +5,6 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import org.springframework.context.ApplicationContextInitializer;
 import org.springframework.context.ConfigurableApplicationContext;
-import org.springframework.util.StringUtils;
 import com.authsamples.api.configuration.ApiConfiguration;
 import com.authsamples.api.configuration.Configuration;
 import com.authsamples.api.dependencies.CompositionRoot;
@@ -43,7 +42,6 @@ public final class ApplicationInitializer implements ApplicationContextInitializ
         // Configure API listening details
         this.configureHttpListener(configuration.getApi());
         this.configureHttpDebugging(configuration.getApi());
-        this.configureSsl(configuration);
 
         // Register our custom scope
         var container = context.getBeanFactory();
@@ -63,11 +61,6 @@ public final class ApplicationInitializer implements ApplicationContextInitializ
     private void configureHttpListener(ApiConfiguration configuration) {
 
         System.setProperty("server.port", Integer.toString(configuration.getPort()));
-        if (StringUtils.hasLength(configuration.getSslCertificateFileName())
-                && StringUtils.hasLength(configuration.getSslCertificatePassword())) {
-
-            System.setProperty("server.http2.enabled", "true");
-        }
     }
 
     /*
@@ -87,19 +80,6 @@ public final class ApplicationInitializer implements ApplicationContextInitializ
                 var message = String.format("Unable to parse proxy URL %s", configuration.getProxyUrl());
                 throw new IllegalStateException(message, ex);
             }
-        }
-    }
-
-    /*
-     * Configure SSL certificate details
-     */
-    private void configureSsl(Configuration configuration) {
-
-        if (StringUtils.hasLength(configuration.getApi().getSslCertificateFileName())
-                && StringUtils.hasLength(configuration.getApi().getSslCertificatePassword())) {
-
-            System.setProperty("server.ssl.key-store", configuration.getApi().getSslCertificateFileName());
-            System.setProperty("server.ssl.key-store-password", configuration.getApi().getSslCertificatePassword());
         }
     }
 }

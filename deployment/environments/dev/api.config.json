@@ -1,8 +1,6 @@
 {
   "api": {
-    "port": 446,
-    "sslCertificateFileName": "./certs/authsamples-dev.ssl.p12",
-    "sslCertificatePassword": "Password1",
+    "port": 8000,
     "useProxy": false,
     "proxyUrl": "http://127.0.0.1:8888"
   },
@@ -50,7 +48,7 @@
   },
   "oauth": {
     "issuer":       "https://cognito-idp.eu-west-2.amazonaws.com/eu-west-2_CuhLeqiE9",
-    "audience":     "",
+    "audience":     "https://api.authsamples.com",
     "algorithm":    "RS256",
     "scope":        "https://api.authsamples.com/investments",
     "jwksEndpoint": "https://cognito-idp.eu-west-2.amazonaws.com/eu-west-2_CuhLeqiE9/.well-known/jwks.json"

@@ -1,0 +1,41 @@
+#
+# Configure SSL wildcard certificates
+#
+ssls:
+  - id: wildcard-cert
+    cert: $env://SERVER_CERT
+    key: $env://SERVER_KEY
+    snis:
+      - "*.authsamples-dev.com"
+#
+# Configure API hostname based routing and client specific behaviours
+#
+routes:
+  - id: api-route
+    hosts:
+      - api.authsamples-dev.com
+    uri: /investments/*
+    upstream:
+      type: roundrobin
+      nodes:
+        host.docker.internal:8000: 1
+    plugins:
+      proxy-rewrite:
+        regex_uri:
+          - "^/investments/(.*)"
+          - "/$1"
+      cors:
+        allow_origins: "https://www.authsamples-dev.com"
+        allow_methods: "*"
+        allow_headers: "*"
+        max_age: 86400
+  - id: jwks-uri-route
+    hosts:
+      - login.authsamples-dev.com
+    uri: /*
+    upstream:
+      type: roundrobin
+      nodes:
+        host.docker.internal:8001: 1
+
+#END

@@ -27,7 +27,15 @@ The logs include identity attributes from OAuth JWT access tokens.
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#real-world-oauth-development-urls) on a local computer.  
+The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.    
+
+### Prerequisites
+
+Your local computer must have the following tools:
+
+- A Java 25+ SDK
+- OpenSSL 3+
+- Docker and Docker Compose
 
 ### Administrator Setup
 
@@ -38,7 +46,7 @@ First, add DNS entries to your `/etc/hosts` file:
 127.0.0.1 localhost api.authsamples-dev.com login.authsamples-dev.com
 ```
 
-Make sure OpenSSL 3+ is installed, specify a secrets folder, then create development certificates:
+Then specify a secrets folder and create development certificates:
 
 ```bash
 export SECRETS_FOLDER="$HOME/secrets"
@@ -46,28 +54,20 @@ mkdir -p "$SECRETS_FOLDER"
 ./certs/create.sh
 ```
 
-Ensure that a Java 25+ SDK is installed.  
 Then, configure [HTTPS Trust](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#trusting-a-root-certificate-in-java-apis) for the development root certificate authority:
 
 ```bash
 sudo "$JAVA_HOME/bin/keytool" -import -alias authsamples.ca -cacerts -file ./certs/authsamples-dev.ca.crt -storepass changeit -noprompt
 ```
 
-Then, grant Java access to listen on port 443, with a command of the following form:
-
-```bash
-sudo setcap 'cap_net_bind_service=+ep' "$JAVA_HOME/bin/java"
-```
-
 ### Run the Code
 
-Then run the API, which does not require admin permissions:
+Then run the API, which does not require admin permissions.  
+The script also runs an API gateway that exposes the API at *https://api.authsamples-dev.com:444/investments*.  
 
 ```bash
 ./start.sh
 ```
-
-
 
 ### Test the API
 
@@ -97,6 +97,7 @@ Then run integration tests and a load test:
 ## Infrastructure
 
 * Tomcat is the HTTP server that hosts the API endpoints.
+* Apache APISIX exposes the API at an HTTPS URL during development.
 * AWS Cognito is the API's default authorization server.
 * The [jose4j](https://bitbucket.org/b_c/jose4j/wiki/Home) library manages in-memory JWT validation.
 * The project includes API deployment resources for Docker and Kubernetes.

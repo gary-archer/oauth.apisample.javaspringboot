@@ -18,22 +18,21 @@ import org.jose4j.lang.JoseException;
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.LoggerContext;
 import com.authsamples.api.middleware.claims.CustomClaimNames;
-import com.sun.net.httpserver.HttpsParameters;
-import com.sun.net.httpserver.HttpsServer;
+import com.sun.net.httpserver.HttpServer;
 
 /*
  * A mock authorization server implemented with an HTTP server and a JOSE library
  */
 public final class MockAuthorizationServer {
 
-    private HttpsServer httpsServer;
+    private HttpServer httpServer;
     private EllipticCurveJsonWebKey jwk;
     private String keyId;
     private String keysJson;
 
     public MockAuthorizationServer() {
 
-        this.httpsServer = null;
+        this.httpServer = null;
         this.jwk = null;
         this.keyId = null;
         this.keysJson = null;
@@ -58,15 +57,15 @@ public final class MockAuthorizationServer {
         var jsonWebKeySet = new JsonWebKeySet(this.jwk);
         this.keysJson = jsonWebKeySet.toJson();
 
-        // Then start the HTTPS server
-        this.startHttpsServer();
+        // Then start the HTTP server
+        this.startHttpServer();
     }
 
     /*
      * Free resources at the end of the test run
      */
     public void stop() {
-        httpsServer.stop(0);
+        httpServer.stop(0);
     }
 
     /*
@@ -104,35 +103,13 @@ public final class MockAuthorizationServer {
         return jws.getCompactSerialization();
     }
 
-    private void startHttpsServer() {
+    private void startHttpServer() {
 
         try {
 
-            var password = "Password1".toCharArray();
-            var keyStore = KeyStore.getInstance("PKCS12");
+            this.httpServer = HttpServer.create(new InetSocketAddress(8001), 0);
 
-            var path = Path.of("./certs/authsamples-dev.ssl.p12");
-            try (var in = Files.newInputStream(path)) {
-                keyStore.load(in, password);
-            }
-
-            var kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
-            kmf.init(keyStore, password);
-
-            var sslContext = SSLContext.getInstance("TLSv1.3");
-            sslContext.init(kmf.getKeyManagers(), null, null);
-
-            this.httpsServer = HttpsServer.create(new InetSocketAddress("login.authsamples-dev.com", 447), 0);
-
-            this.httpsServer.setHttpsConfigurator(new com.sun.net.httpserver.HttpsConfigurator(sslContext) {
-                @Override
-                public void configure(HttpsParameters params) {
-                    var sslParameters = sslContext.getDefaultSSLParameters();
-                    params.setSSLParameters(sslParameters);
-                }
-            });
-
-            this.httpsServer.createContext("/.well-known/jwks.json", exchange -> {
+            this.httpServer.createContext("/.well-known/jwks.json", exchange -> {
 
                 byte[] response = this.keysJson.getBytes(java.nio.charset.StandardCharsets.UTF_8);
                 exchange.getResponseHeaders().set("Content-Type", "application/json");
@@ -143,7 +120,7 @@ public final class MockAuthorizationServer {
                 }
             });
 
-            this.httpsServer.start();
+            this.httpServer.start();
 
         } catch (Throwable ex) {
             throw new RuntimeException("Unable to start the mock authorization server", ex);

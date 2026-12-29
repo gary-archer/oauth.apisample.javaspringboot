@@ -7,7 +7,6 @@ import org.jose4j.jwt.consumer.JwtConsumerBuilder;
 import org.jose4j.keys.resolvers.HttpsJwksVerificationKeyResolver;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
 import com.authsamples.api.configuration.OAuthConfiguration;
 import com.authsamples.api.dependencies.CustomRequestScope;
 import com.authsamples.api.middleware.claims.ClaimsReader;
@@ -52,12 +51,8 @@ public class AccessTokenValidator {
                     AlgorithmConstraints.ConstraintType.PERMIT,
                     this.configuration.getAlgorithm()
                 )
-                .setExpectedIssuer(this.configuration.getIssuer());
-
-            // Allow for AWS Cognito, which does not include an audience claim in access tokens
-            if (StringUtils.hasLength(this.configuration.getAudience())) {
-                builder.setExpectedAudience(this.configuration.getAudience());
-            }
+                .setExpectedIssuer(this.configuration.getIssuer())
+                .setExpectedAudience(this.configuration.getAudience());
 
             // Validate the token and get its claims
             var jwtConsumer = builder.build();

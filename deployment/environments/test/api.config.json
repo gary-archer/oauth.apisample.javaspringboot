@@ -1,8 +1,6 @@
 {
   "api": {
-    "port": 446,
-    "sslCertificateFileName": "./certs/authsamples-dev.ssl.p12",
-    "sslCertificatePassword": "Password1",
+    "port": 8000,
     "useProxy": false,
     "proxyUrl": "http://127.0.0.1:8888"
   },
@@ -42,9 +40,9 @@
   },
   "oauth": {
     "issuer":       "https://login.authsamples-dev.com",
-    "audience":     "api.authsamples.com",
+    "audience":     "https://api.authsamples.com",
     "algorithm":    "ES256",
     "scope":        "investments",
-    "jwksEndpoint": "https://login.authsamples-dev.com:447/.well-known/jwks.json"
+    "jwksEndpoint": "https://login.authsamples-dev.com:444/.well-known/jwks.json"
   }
 }
