@@ -24,11 +24,6 @@ routes:
         regex_uri:
           - "^/investments/*(.*)"
           - "/$1"
-      cors:
-        allow_origins: "https://www.authsamples-dev.com"
-        allow_methods: "*"
-        allow_headers: "*"
-        max_age: 86400
   - id: jwks-uri-route
     hosts:
       - login.authsamples-dev.com
