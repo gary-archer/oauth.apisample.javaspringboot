@@ -48,10 +48,10 @@ public final class MockAuthorizationServer {
     public void start() throws JoseException {
 
         // Generate a JSON Web Key for our token issuing
-        this.jwk = EcJwkGenerator.generateJwk(EllipticCurves.P256);
+        this.jwk = EcJwkGenerator.generateJwk(EllipticCurves.P384);
         this.keyId = UUID.randomUUID().toString();
         this.jwk.setKeyId(this.keyId);
-        this.jwk.setAlgorithm("ES256");
+        this.jwk.setAlgorithm("ES384");
 
         // Publish the public keys at a JWKS URI
         var jsonWebKeySet = new JsonWebKeySet(this.jwk);
@@ -97,7 +97,7 @@ public final class MockAuthorizationServer {
 
         var jws = new JsonWebSignature();
         jws.setKeyIdHeaderValue(this.keyId);
-        jws.setAlgorithmHeaderValue(AlgorithmIdentifiers.ECDSA_USING_P256_CURVE_AND_SHA256);
+        jws.setAlgorithmHeaderValue(AlgorithmIdentifiers.ECDSA_USING_P384_CURVE_AND_SHA384);
         jws.setPayload(claims.toJson());
         jws.setKey(jwk.getPrivateKey());
         return jws.getCompactSerialization();

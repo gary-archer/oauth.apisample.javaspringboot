@@ -170,7 +170,7 @@ public class IntegrationTests {
         // Get an access token for the end user of this test, issued with a malicious key
         var jwtOptions = new MockTokenOptions(sessionId);
         jwtOptions.useStandardUser();
-        var maliciousJwk = EcJwkGenerator.generateJwk(EllipticCurves.P256);
+        var maliciousJwk = EcJwkGenerator.generateJwk(EllipticCurves.P384);
         var accessToken = authorizationServer.issueAccessToken(jwtOptions, maliciousJwk);
 
         // Call the API and ensure a 401 response
