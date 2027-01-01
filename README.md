@@ -11,7 +11,7 @@ The final OAuth secured Java API code sample, which returns mock `investments` d
 
 ### API Behaviors
 
-The API can run as part of an OAuth end-to-end setup, to serve my blog's frontend clients.\
+The API can run as part of an OAuth end-to-end setup, to serve my blog's frontend clients.  
 Running the API in this manner forces it to be consumer-focused to its clients:
 
 ![SPA and API](./images/spa-and-api.png)
@@ -27,7 +27,7 @@ The logs include identity attributes from OAuth JWT access tokens.
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.    
+The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-domain-setup.mdx) on a local computer.    
 
 ### Prerequisites
 
@@ -62,12 +62,15 @@ sudo "$JAVA_HOME/bin/keytool" -import -alias authsamples.ca -cacerts -file ./cer
 
 ### Run the Code
 
-Then run the API, which does not require admin permissions.  
-The script also runs an API gateway that exposes the API at *https://api.authsamples-dev.com:444/investments*.  
+Run the API on port 8000 for development:
 
 ```bash
 ./start.sh
 ```
+
+The script also runs an Apache APISIX API gateway that exposes the API at an HTTPS public URL:
+
+- *https://api.authsamples-dev.com:444/investments*.  
 
 ### Test the API
 
@@ -84,20 +87,11 @@ Then run integration tests and a load test:
 ./load_test.sh
 ```
 
-## Further Details
-
-* See the [API Journey - Server Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-server-side.mdx) for further information on the API's behaviour.
-* See the [Overview Page](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/java-spring-boot-api-overview.mdx) for further details on how to run the API.
-* See the [OAuth Integration Page](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/spring-boot-api-oauth-integration.mdx) for some implementation details.
-
 ## Programming Languages
 
-* The API uses Java 25 and Spring Boot 4.
+* The API uses Java 25+ and Spring Boot 4+, and executes on the Java runtime.
 
-## Infrastructure
+## Further Details
 
-* Tomcat is the HTTP server that hosts the API endpoints.
-* Apache APISIX exposes the API at an HTTPS URL during development.
-* AWS Cognito is the API's default authorization server.
-* The [jose4j](https://bitbucket.org/b_c/jose4j/wiki/Home) library manages in-memory JWT validation.
-* The project includes API deployment resources for Docker and Kubernetes.
+- The [Java Spring Boot API](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/java-spring-boot-api-overview.mdx) posts explain the setup and OAuth integration.  
+- The [API Journey - Server Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-server-side.mdx) post provides details on reliability behaviors.
