@@ -151,7 +151,7 @@ public class LoadTest {
             // Create a 401 error on request 10, by making the access token act expired
             var accessToken = accessTokens.get(index % 5);
             if (index == 10) {
-                accessToken += "xx";
+                accessToken = "x" + accessToken;
             }
 
             // Create some futures for various API endpoints
